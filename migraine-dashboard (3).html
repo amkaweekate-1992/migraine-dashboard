@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สรุปผลการรักษาไมเกรน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-primary: #5C4A30;
+    --color-primary-dark: #443723;
+    --color-accent: #A6875C;
+    --color-accent-light: #C9B896;
+    --color-bg: #FFFFFF;
+    --color-cream: #FAF8F4;
+    --color-page: #EFEAE0;
+    --color-muted: #8B8478;
+    --color-border: #E5DFD1;
+    --color-success: #4F7A3D;
+    --color-warning: #B4772A;
+    --font: 'Kanit', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    font-weight: 400;
+    background: var(--color-page);
+    color: var(--color-primary);
+    padding: 32px 16px;
+  }
+
+  .wrap { max-width: 960px; margin: 0 auto; }
+
+  header {
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--color-accent-light);
+    margin-bottom: 24px;
+  }
+  header .title h1 { font-weight: 700; font-size: 24px; color: var(--color-primary); }
+  header .title p { font-size: 13px; color: var(--color-muted); margin-top: 4px; }
+
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .metric-card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 118px;
+  }
+  .metric-card .label { font-size: 12.5px; color: var(--color-muted); margin-bottom: 6px; }
+  .metric-card .value { font-size: 26px; font-weight: 700; color: var(--color-primary); }
+  .metric-card .value small { font-size: 13px; font-weight: 400; color: var(--color-muted); }
+  .metric-card .delta { font-size: 12px; margin-top: 8px; font-weight: 400; line-height: 1.4; }
+  .delta.good { color: var(--color-success); }
+  .delta.warn { color: var(--color-warning); }
+  .delta.neutral { color: var(--color-muted); }
+
+  .panel {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 20px;
+  }
+  .panel h2 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
+  .panel .sub { font-size: 12px; color: var(--color-muted); margin-bottom: 16px; }
+
+  .legend-row {
+    display: flex;
+    gap: 18px;
+    margin-bottom: 14px;
+    font-size: 12.5px;
+    color: var(--color-muted);
+  }
+  .legend-row span { display: flex; align-items: center; gap: 6px; }
+  .legend-row i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+
+  .chart-box { position: relative; width: 100%; }
+
+  .trigger-legend {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px 20px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--color-border);
+  }
+  .trigger-legend .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .trigger-legend .name { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .trigger-legend .dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .trigger-legend .pct { font-weight: 700; font-size: 14px; white-space: nowrap; }
+
+  footer { text-align: center; font-size: 11.5px; color: var(--color-muted); padding-top: 12px; }
+
+  @media (max-width: 700px) {
+    .metrics { grid-template-columns: repeat(3, minmax(160px, 1fr)); overflow-x: auto; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header>
+    <div class="title">
+      <h1>สรุปผลการรักษาอาการไมเกรน</h1>
+      <p>มีนาคม 2568 – กรกฎาคม 2569</p>
+    </div>
+  </header>
+
+  <div class="metrics">
+    <div class="metric-card">
+      <p class="label">ความถี่เฉลี่ย/เดือน (Ajovy)</p>
+      <p class="value">3.3 <small>ครั้ง</small></p>
+      <p class="delta good">ลดลง 43% จาก 5.8 ครั้ง (Amitriptyline)</p>
+    </div>
+    <div class="metric-card">
+      <p class="label">ความปวดเฉลี่ย (Ajovy)</p>
+      <p class="value">2.65 <small>คะแนน / 4</small></p>
+      <p class="delta warn">ใกล้เคียงเดิม 2.46 (Amitriptyline)</p>
+    </div>
+    <div class="metric-card">
+      <p class="label">Trigger อันดับ 1</p>
+      <p class="value">34.9<small>%</small></p>
+      <p class="delta neutral">ประจำเดือนมา — 29 จาก 83 ครั้งที่บันทึก</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>จำนวนครั้งที่ปวด / เดือน</h2>
+    <p class="sub">เปรียบเทียบช่วงการรักษาด้วยยา Amitriptyline และยาฉีด Ajovy</p>
+    <div class="legend-row">
+      <span><i style="background:#D8A73D"></i>Amitriptyline</span>
+      <span><i style="background:#2E6F6E"></i>Ajovy</span>
+    </div>
+    <div class="chart-box" style="height:240px;">
+      <canvas id="freqChart" role="img" aria-label="กราฟแท่งจำนวนครั้งที่ปวดต่อเดือน แบ่งสีตามช่วงยา">จำนวนครั้งที่ปวดต่อเดือนลดลงจากเฉลี่ย 5.8 ครั้งเหลือ 3.3 ครั้งหลังเปลี่ยนเป็น Ajovy</canvas>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>ระดับความปวดเฉลี่ย / เดือน</h2>
+    <p class="sub">คะแนนความปวดเฉลี่ยต่อเดือน (0–4)</p>
+    <div class="chart-box" style="height:220px;">
+      <canvas id="painChart" role="img" aria-label="กราฟเส้นระดับความปวดเฉลี่ยต่อเดือน">ระดับความปวดเฉลี่ยผันผวนระหว่าง 1.6 ถึง 3.5 ตลอดสองช่วงการรักษา</canvas>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>สัดส่วนสาเหตุกระตุ้นอาการ (Trigger)</h2>
+    <p class="sub">คิดเป็นร้อยละจากทั้งหมด 83 ครั้งที่บันทึกไว้</p>
+    <div class="chart-box" style="height:480px; max-width:640px; margin:0 auto;">
+      <canvas id="triggerPie" role="img" aria-label="กราฟโดนัทสัดส่วน trigger ที่พบบ่อย">ประจำเดือนมา 34.9% แสงแดด 22.9% ความเครียด 19.3% อื่นๆ 8.4% ก่อนหลังประจำเดือน 7.2% นอนไม่ดี 7.2%</canvas>
+    </div>
+    <div class="trigger-legend" id="triggerLegend"></div>
+  </div>
+
+  <footer>สร้างจากบันทึกอาการส่วนบุคคล — ใช้ประกอบการปรึกษาแพทย์เท่านั้น</footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const labels = ['มี.ค.68','เม.ย.68','พ.ค.68','มิ.ย.68','ก.ค.68','ส.ค.68','ก.ย.68','ต.ค.68','พ.ย.68','ธ.ค.68','ม.ค.69','ก.พ.69','มี.ค.69','เม.ย.69','พ.ค.69','มิ.ย.69','ก.ค.69'];
+const counts = [8,4,5,5,2,5,4,8,7,7,9,3,2,2,5,6,2];
+const pain = [2.63,2.5,2.8,2.6,2.5,1.6,2.25,2,2.5,3,2.63,2,3.5,2,2.4,3,3];
+const phaseColor = i => i < 11 ? '#D8A73D' : '#2E6F6E';
+const bg = labels.map((_,i)=>phaseColor(i));
+const mutedGrid = '#E5DFD1';
+const tickColor = '#8B8478';
+
+new Chart(document.getElementById('freqChart'), {
+  type: 'bar',
+  data: { labels, datasets: [{ data: counts, backgroundColor: bg, borderRadius: 4, maxBarThickness: 24 }] },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.y + ' ครั้ง' } } },
+    scales: {
+      y: { beginAtZero: true, grid: { color: mutedGrid }, ticks: { color: tickColor, font: { family: 'Kanit', size: 11 } } },
+      x: { grid: { display: false }, ticks: { color: tickColor, font: { family: 'Kanit', size: 10 }, maxRotation: 45 } }
+    }
+  }
+});
+
+new Chart(document.getElementById('painChart'), {
+  type: 'line',
+  data: { labels, datasets: [{
+    data: pain, borderColor: '#B5651D', backgroundColor: 'rgba(181,101,29,0.10)',
+    fill: true, tension: 0.3, borderWidth: 2,
+    pointBackgroundColor: '#B5651D', pointRadius: 4, pointBorderColor: '#fff', pointBorderWidth: 2
+  }]},
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => c.parsed.y.toFixed(2) + ' คะแนน' } } },
+    scales: {
+      y: { beginAtZero: true, max: 4, grid: { color: mutedGrid }, ticks: { color: tickColor, font: { family: 'Kanit', size: 11 } } },
+      x: { grid: { display: false }, ticks: { color: tickColor, font: { family: 'Kanit', size: 10 }, maxRotation: 45 } }
+    }
+  }
+});
+
+const triggerLabels = ['ประจำเดือนมา','แสงแดด','ความเครียด','อื่นๆ / หาสาเหตุไม่เจอ','ก่อน-หลังปจด. 2 วัน','นอนนาน/ตื่นสาย/นอนไม่ดี'];
+const triggerValues = [29,19,16,7,6,6];
+const triggerTotal = triggerValues.reduce((a,b)=>a+b,0);
+const triggerPct = triggerValues.map(v => (v/triggerTotal*100));
+const triggerColors = ['#45577A','#D9A441','#6E8B5E','#8C4B4B','#C1652F','#A9977B'];
+
+Chart.register({
+  id: 'outlabels',
+  afterDraw(chart) {
+    if (chart.canvas.id !== 'triggerPie') return;
+    const { ctx, chartArea } = chart;
+    const meta = chart.getDatasetMeta(0);
+    const cx = (chartArea.left + chartArea.right) / 2;
+    const cy = (chartArea.top + chartArea.bottom) / 2;
+
+    ctx.save();
+    meta.data.forEach((arc, i) => {
+      const { startAngle, endAngle, outerRadius } = arc.getProps(['startAngle', 'endAngle', 'outerRadius'], true);
+      const mid = (startAngle + endAngle) / 2;
+      const cos = Math.cos(mid), sin = Math.sin(mid);
+      const dotX = cx + cos * outerRadius;
+      const dotY = cy + sin * outerRadius;
+      const elbowX = cx + cos * (outerRadius + 26);
+      const elbowY = cy + sin * (outerRadius + 26);
+      const isRight = cos >= 0;
+      const labelX = elbowX + (isRight ? 22 : -22);
+
+      ctx.strokeStyle = '#B8AF9E';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(dotX, dotY);
+      ctx.lineTo(elbowX, elbowY);
+      ctx.lineTo(labelX, elbowY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#B8AF9E';
+      ctx.beginPath();
+      ctx.arc(dotX, dotY, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.textAlign = isRight ? 'left' : 'right';
+      const tx = labelX + (isRight ? 5 : -5);
+
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#3A3226';
+      ctx.font = '700 13px Kanit, sans-serif';
+      ctx.fillText(triggerLabels[i], tx, elbowY - 3);
+
+      ctx.fillStyle = '#8B8478';
+      ctx.font = '400 12px Kanit, sans-serif';
+      ctx.fillText(triggerPct[i].toFixed(1) + '%', tx, elbowY + 13);
+    });
+    ctx.restore();
+  }
+});
+
+new Chart(document.getElementById('triggerPie'), {
+  type: 'doughnut',
+  data: { labels: triggerLabels, datasets: [{ data: triggerValues, backgroundColor: triggerColors, borderColor: '#fff', borderWidth: 2 }] },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    cutout: '55%',
+    layout: { padding: { top: 50, bottom: 50, left: 130, right: 130 } },
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: c => c.label + ': ' + triggerPct[c.dataIndex].toFixed(1) + '%' } }
+    }
+  }
+});
+
+const legendEl = document.getElementById('triggerLegend');
+triggerLabels.forEach((label, i) => {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = `
+    <span class="name"><span class="dot" style="background:${triggerColors[i]}"></span>${label}</span>
+    <span class="pct">${triggerPct[i].toFixed(1)}%</span>
+  `;
+  legendEl.appendChild(row);
+});
+</script>
+
+</body>
+</html>
